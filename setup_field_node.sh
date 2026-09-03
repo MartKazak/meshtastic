@@ -220,13 +220,16 @@ wait_for_port "$PORT"
 # ---------------------------------------------------------
 # STEP 2: Create backup of current configuration
 # ---------------------------------------------------------
+
 BACKUP_FILE="backup_field_${LONG_NAME// /_}_$(date +%Y%m%d_%H%M%S).txt"
 echo -e "\n[*] Preserving deployment backup file -> $BACKUP_FILE"
 meshtastic --port "$PORT" --info > "$BACKUP_FILE"
+echo " Backup Saved: $BACKUP_FILE"
 
 # ---------------------------------------------------------
 # STEP 3: Terminal Lockdown
 # ---------------------------------------------------------
+
 echo -e "\n[*] Severing physical interfaces and engaging Remote PKC Management..."
 
 echo -e "\n[39/40] Writing security.serial_enabled configuration..."
@@ -239,7 +242,7 @@ wait_for_port "$PORT"
 
 echo -e "\n============================================="
 echo " SUCCESS: Node is hardened and locked."
-echo " Backup Saved: $BACKUP_FILE"
+
 if [ "$PRODUCTION_SERIAL_ENABLED" = "false" ]; then
   echo " 🔒 WARNING: Physical USB configuration port is now INACTIVE."
   echo " Any adjustments must be run Over-The-Air (OTA) via the Admin Node."
