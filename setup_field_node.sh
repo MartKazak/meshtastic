@@ -11,7 +11,7 @@ REGION="EU_868"
 LORA_PRESET="MEDIUM_FAST"
 HOP_LIMIT=3
 DEVICE_ROLE="TAK"
-# !!!Set to false for final installation!!!
+# !!! Set to false for final installation !!!
 PRODUCTION_SERIAL_ENABLED=true
 
 # Ensure all variables are supplied via environment
@@ -65,155 +65,151 @@ echo "=============================================\n"
 # STEP 1: Write Configuration
 # ---------------------------------------------------------
 
-echo -e "\n[1/40] Writing lora.region configuration..."
+echo -e "\n[1/39] Writing lora.region configuration..."
 meshtastic --port "$PORT" --set lora.region "$REGION" || true
 wait_for_port "$PORT"
 
-echo -e "\n[2/40] Writing owner configuration..."
+echo -e "\n[2/39] Writing owner configuration..."
 meshtastic --port "$PORT" --set-owner "$LONG_NAME"
 wait_for_port "$PORT"
 
-echo -e "\n[3/40] Writing owner-short configuration..."
+echo -e "\n[3/39] Writing owner-short configuration..."
 meshtastic --port "$PORT" --set-owner-short "$SHORT_NAME"
 wait_for_port "$PORT"
 
-echo -e "\n[4/40] Writing lora.modem_preset configuration..."
+echo -e "\n[4/39] Writing lora.modem_preset configuration..."
 meshtastic --port "$PORT" --set lora.modem_preset "$LORA_PRESET"
 wait_for_port "$PORT"
 
-echo -e "\n[5/40] Writing lora.hop_limit configuration..."
+echo -e "\n[5/39] Writing lora.hop_limit configuration..."
 meshtastic --port "$PORT" --set lora.hop_limit "$HOP_LIMIT"
 wait_for_port "$PORT"
 
-echo -e "\n[6/40] Writing lora.ignore_mqtt configuration..."
+echo -e "\n[6/39] Writing lora.ignore_mqtt configuration..."
 meshtastic --port "$PORT" --set lora.ignore_mqtt true
 wait_for_port "$PORT"
 
-echo -e "\n[7/40] Writing lora.config_ok_to_mqtt configuration..."
+echo -e "\n[7/39] Writing lora.config_ok_to_mqtt configuration..."
 meshtastic --port "$PORT" --set lora.config_ok_to_mqtt false
 wait_for_port "$PORT"
 
-echo -e "\n[8/40] Writing device.role configuration..."
+echo -e "\n[8/39] Writing device.role configuration..."
 meshtastic --port "$PORT" --set device.role "$DEVICE_ROLE"
 wait_for_port "$PORT"
 
-echo -e "\n[9/40] Writing device.rebroadcast_mode configuration..."
+echo -e "\n[9/39] Writing device.rebroadcast_mode configuration..."
 meshtastic --port "$PORT" --set device.rebroadcast_mode LOCAL_ONLY
 wait_for_port "$PORT"
 
-echo -e "\n[10/40] Writing device.led_heartbeat_disabled configuration..."
+echo -e "\n[10/39] Writing device.led_heartbeat_disabled configuration..."
 meshtastic --port "$PORT" --set device.led_heartbeat_disabled true
 wait_for_port "$PORT"
 
-echo -e "\n[11/40] Writing device.node_info_broadcast_secs configuration..."
+echo -e "\n[11/39] Writing device.node_info_broadcast_secs configuration..."
 meshtastic --port "$PORT" --set device.node_info_broadcast_secs 3600
 wait_for_port "$PORT"
 
-echo -e "\n[12/40] Writing position.gps_mode configuration..."
+echo -e "\n[12/39] Writing position.gps_mode configuration..."
 meshtastic --port "$PORT" --set position.gps_mode ENABLED
 wait_for_port "$PORT"
 
-echo -e "\n[13/40] Writing position.gps_update_interval configuration..."
+echo -e "\n[13/39] Writing position.gps_update_interval configuration..."
 meshtastic --port "$PORT" --set position.gps_update_interval 30
 wait_for_port "$PORT"
 
-echo -e "\n[14/40] Writing position.position_broadcast_smart_enabled configuration..."
+echo -e "\n[14/39] Writing position.position_broadcast_smart_enabled configuration..."
 meshtastic --port "$PORT" --set position.position_broadcast_smart_enabled true
 wait_for_port "$PORT"
 
-echo -e "\n[15/40] Writing position.position_broadcast_secs configuration..."
+echo -e "\n[15/39] Writing position.position_broadcast_secs configuration..."
 meshtastic --port "$PORT" --set position.position_broadcast_secs 120
 wait_for_port "$PORT"
 
-echo -e "\n[16/40] Writing display.screen_on_secs configuration..."
-meshtastic --port "$PORT" --set display.screen_on_secs 15
-wait_for_port "$PORT"
-
-echo -e "\n[17/40] Writing security.debug_log_api_enabled configuration..."
-meshtastic --port "$PORT" --set security.debug_log_api_enabled false
-wait_for_port "$PORT"
-
-echo -e "\n[18/40] Writing mqtt.enabled configuration..."
+echo -e "\n[16/39] Writing mqtt.enabled configuration..."
 meshtastic --port "$PORT" --set mqtt.enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[19/40] Writing neighbor_info.enabled configuration..."
+echo -e "\n[17/39] Writing neighbor_info.enabled configuration..."
 meshtastic --port "$PORT" --set neighbor_info.enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[20/40] Writing telemetry.device_telemetry_enabled configuration..."
+echo -e "\n[18/39] Writing telemetry.device_telemetry_enabled configuration..."
 meshtastic --port "$PORT" --set telemetry.device_telemetry_enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[21/40] Writing paxcounter.enabled configuration..."
+echo -e "\n[19/39] Writing paxcounter.enabled configuration..."
 meshtastic --port "$PORT" --set paxcounter.enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[22/40] Writing range_test.enabled configuration..."
+echo -e "\n[20/39] Writing range_test.enabled configuration..."
 meshtastic --port "$PORT" --set range_test.enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[23/40] Writing serial.enabled configuration..."
+echo -e "\n[21/39] Writing serial.enabled configuration..."
 meshtastic --port "$PORT" --set serial.enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[24/40] Writing remote_hardware.enabled configuration..."
+echo -e "\n[22/39] Writing remote_hardware.enabled configuration..."
 meshtastic --port "$PORT" --set remote_hardware.enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[25/40] Writing power.is_power_saving configuration..."
+echo -e "\n[23/39] Writing power.is_power_saving configuration..."
 meshtastic --port "$PORT" --set power.is_power_saving false
 wait_for_port "$PORT"
 
-echo -e "\n[26/40] Writing canned_message.enabled configuration..."
+echo -e "\n[24/39] Writing canned_message.enabled configuration..."
 meshtastic --port "$PORT" --set canned_message.enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[27/40] Writing external_notification.enabled configuration..."
+echo -e "\n[25/39] Writing external_notification.enabled configuration..."
 meshtastic --port "$PORT" --set external_notification.enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[28/40] Writing channel name configuration..."
+echo -e "\n[26/39] Writing channel name configuration..."
 meshtastic --port "$PORT" --ch-set name "$CHANNEL_NAME" --ch-index 0
 wait_for_port "$PORT"
 
-echo -e "\n[29/40] Writing channel psk configuration..."
+echo -e "\n[27/39] Writing channel psk configuration..."
 meshtastic --port "$PORT" --ch-set psk "base64:$PSK" --ch-index 0
 wait_for_port "$PORT"
 
-echo -e "\n[30/40] Writing channel uplink_enabled configuration..."
+echo -e "\n[28/39] Writing channel uplink_enabled configuration..."
 meshtastic --port "$PORT" --ch-set uplink_enabled false --ch-index 0
 wait_for_port "$PORT"
 
-echo -e "\n[31/40] Writing channel downlink_enabled configuration..."
+echo -e "\n[29/39] Writing channel downlink_enabled configuration..."
 meshtastic --port "$PORT" --ch-set downlink_enabled false --ch-index 0
 wait_for_port "$PORT"
 
-echo -e "\n[32/40] Writing channel module_settings.position_precision configuration..."
+echo -e "\n[30/39] Writing channel module_settings.position_precision configuration..."
 meshtastic --port "$PORT" --ch-set module_settings.position_precision 32 --ch-index 0
 wait_for_port "$PORT"
 
-echo -e "\n[33/40] Writing security.admin_channel_enabled configuration..."
+echo -e "\n[31/39] Writing security.debug_log_api_enabled configuration..."
+meshtastic --port "$PORT" --set security.debug_log_api_enabled false
+wait_for_port "$PORT"
+
+echo -e "\n[32/39] Writing security.admin_channel_enabled configuration..."
 meshtastic --port "$PORT" --set security.admin_channel_enabled false
 wait_for_port "$PORT"
 
-echo -e "\n[34/40] Writing security.admin_key reset configuration..."
+echo -e "\n[33/39] Writing security.admin_key reset configuration..."
 meshtastic --port "$PORT" --set security.admin_key 0
 wait_for_port "$PORT"
 
-echo -e "\n[35/40] Writing security.admin_key configuration..."
+echo -e "\n[34/39] Writing security.admin_key configuration..."
 meshtastic --port "$PORT" --set security.admin_key "base64:$ADMIN_KEY"
 wait_for_port "$PORT"
 
-echo -e "\n[36/40] Writing bluetooth.enabled configuration..."
+echo -e "\n[35/39] Writing bluetooth.enabled configuration..."
 meshtastic --port "$PORT" --set bluetooth.enabled true
 wait_for_port "$PORT"
 
-echo -e "\n[37/40] Writing bluetooth.mode configuration..."
+echo -e "\n[36/39] Writing bluetooth.mode configuration..."
 meshtastic --port "$PORT" --set bluetooth.mode FIXED_PIN
 wait_for_port "$PORT"
 
-echo -e "\n[38/40] Writing bluetooth.fixed_pin configuration..."
+echo -e "\n[37/39] Writing bluetooth.fixed_pin configuration..."
 meshtastic --port "$PORT" --set bluetooth.fixed_pin "$BLUETOOTH_FIXED_PIN"
 wait_for_port "$PORT"
 
@@ -224,7 +220,6 @@ wait_for_port "$PORT"
 BACKUP_FILE="backup_field_${LONG_NAME// /_}_$(date +%Y%m%d_%H%M%S).txt"
 echo -e "\n[*] Preserving deployment backup file -> $BACKUP_FILE"
 meshtastic --port "$PORT" --info > "$BACKUP_FILE"
-echo " Backup Saved: $BACKUP_FILE"
 
 # ---------------------------------------------------------
 # STEP 3: Terminal Lockdown
@@ -232,17 +227,17 @@ echo " Backup Saved: $BACKUP_FILE"
 
 echo -e "\n[*] Severing physical interfaces and engaging Remote PKC Management..."
 
-echo -e "\n[39/40] Writing security.serial_enabled configuration..."
+echo -e "\n[38/39] Writing security.serial_enabled configuration..."
 meshtastic --port "$PORT" --set security.serial_enabled "$PRODUCTION_SERIAL_ENABLED"
 wait_for_port "$PORT"
 
-echo -e "\n[40/40] Writing security.is_managed configuration..."
+echo -e "\n[39/39] Writing security.is_managed configuration..."
 meshtastic --port "$PORT" --set security.is_managed true
 wait_for_port "$PORT"
 
 echo -e "\n============================================="
 echo " SUCCESS: Node is hardened and locked."
-
+echo " Backup Saved: $BACKUP_FILE"
 if [ "$PRODUCTION_SERIAL_ENABLED" = "false" ]; then
   echo " 🔒 WARNING: Physical USB configuration port is now INACTIVE."
   echo " Any adjustments must be run Over-The-Air (OTA) via the Admin Node."
